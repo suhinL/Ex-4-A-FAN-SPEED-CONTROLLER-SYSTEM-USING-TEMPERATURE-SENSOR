@@ -1,4 +1,4 @@
-# Ex9-FAN-SPEED-CONTROLLER-SYSTEM-USING-TEMPERATURE-SENSOR
+# Ex4-FAN-SPEED-CONTROLLER-SYSTEM-USING-TEMPERATURE-SENSOR
 
 ## Aim:
 To measure the Temperature using DHT11/DHT22/TMP36  sensor with Arduino UNO Board/ESP-32 using Tinker CAD.
@@ -12,6 +12,9 @@ Tinker CAD tool (Online)
 Arduino UNO Board/ESP-32
 
 Temperature Sensor (DHT11/DHT22/TMP36)
+#Circuit Diagram:
+<img width="507" height="292" alt="image" src="https://github.com/user-attachments/assets/362c51b6-7b21-4974-8483-58f5e1ce07dc" />
+
 
 ## Theory :
  The Arduino Uno is powered by the ATmega328P, an 8-bit microcontroller that runs at 16 MHz. It has 32 KB of flash memory, 2 KB of SRAM, and 1 KB of EEPROM. The board has 14 digital I/O pins (of which 6 can be used as PWM outputs) and 6 analog input pins. These pins allow the board to interface with various sensors, actuators, and other devices.The Arduino Uno can be powered via a USB connection or an external power supply. The board has a built-in voltage regulator to manage power from 7 to 12 volts.
@@ -85,6 +88,39 @@ o	Arduino 5V to Breadboard 5V Rail: Connect a wire from the Arduino 5V pin to th
   
 2.	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 ## PROGRAM
+const int analogIn = A0;<br>
+int humiditysensorOutput = 0;<br>
+// Defining Variables<br>
+int RawValue= 0;<br>
+double Voltage = 0;<br>
+double tempC = 0;<br>
+double tempF = 0;<br>
+void setup(){  <br>
+  Serial.begin(9600);<br>
+  pinMode(A1, INPUT);<br>
+}<br>
+void loop(){<br>
+  RawValue = analogRead(analogIn);<br>
+  Voltage = (RawValue / 1023.0) * 5000; // 5000 to get millivots.<br>
+  tempC = (Voltage-500) * 0.1; // 500 is the offset<br>
+  tempF = (tempC * 1.8) + 32; // convert to F  <br>
+  Serial.print("Raw Value = " );           <br>       
+  Serial.print(RawValue);      <br>
+  Serial.print("\t milli volts = ");<br>
+  Serial.print(Voltage,0); //<br>
+  Serial.print("\t Temperature in C = ");<br>
+  Serial.print(tempC,1);<br>
+  Serial.print("\t Temperature in F = ");<br>
+  Serial.println(tempF,1);<br>
+  humiditysensorOutput = analogRead(A1);<br>
+  Serial.print("Humidity: "); // Printing out Humidity Percentage<br>
+  Serial.print(map(humiditysensorOutput, 0, 1023, 10, 70));<br>
+  Serial.println("%");<br>
+  delay(5000);  //iterate every 5 seconds<br>
+}<br>
+
 ## OUTPUT
+<img width="462" height="78" alt="image" src="https://github.com/user-attachments/assets/9fdc208c-e37c-4bc0-8bcf-9fd810af6baf" />
+
 ## RESULT:
 The temperature and humidity values are measured using DHT11/DHT22/TMP36 sensor with Arduino UNO Board/ESP-32 and Simulated using Tinker CAD.
